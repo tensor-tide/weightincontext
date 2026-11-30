@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Weight in Context · Privacy policy</title>
+<meta name="description" content="Privacy policy for the Weight in Context app: your diary stays on your phone; two online options are off until you turn them on.">
+<link rel="canonical" href="https://tensor-tide.github.io/weightincontext/privacy/">
+<style>:root{--bg:#F5F7ED;--surface:#FFFEFA;--ink:#183E2C;--soft:#526858;--accent:#286542;--rule:#CFDDBD}
+@media (prefers-color-scheme:dark){:root{--bg:#141A16;--surface:#1D2620;--ink:#EEF2E6;--soft:#A9B8AC;--accent:#9BD06A;--rule:#33423A}}
+*{box-sizing:border-box}html{background:var(--bg);color-scheme:light dark}
+body{margin:0 auto;padding:32px 20px 48px;max-width:680px;font:16px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+h1{font-size:28px;line-height:1.2;margin:8px 0 4px}h2{font-size:20px;margin:28px 0 6px;color:var(--accent)}
+.eyebrow{font-size:12px;letter-spacing:1.5px;font-weight:600;color:var(--accent);text-transform:uppercase}
+.soft{color:var(--soft)}a{color:var(--accent)}ul{padding-left:20px}li{margin:4px 0}
+header{margin-bottom:36px;font-weight:700}header a{color:var(--ink);text-decoration:none}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:20px;padding:20px;margin:24px 0}</style></head>
+<body>
+<header><a href="../">Weight in Context</a></header>
+<main>
+<div class="eyebrow">Weight in Context</div><h1>Privacy policy</h1>
+<p><strong>Who is responsible:</strong> the developer of Weight in Context. You reach the developer through the contact shown on the app's Google Play listing.</p>
+<p><strong>Last updated:</strong> 30 November 2026.</p>
+<p><strong>In short.</strong> Your diary is stored on your phone. The app has no account, no advertising, no analytics and no crash reporting. Nothing you log leaves the phone unless you turn on one of two online options: online photo estimates, or the Assistant online. Both are off until you turn them on, each shows what it sends before you do, and each can be turned off at any time.</p>
+<h2>What stays on your phone</h2>
+<p>Meals you log, meal photos, body weights, goals, settings and the daily Assistant text are stored in the app's private storage on your phone. A chat with the Assistant is temporary: it is not saved and is gone when the app closes. Android backup is switched off for the app. The developer has no copy and cannot see any of it.</p>
+<p><strong>Camera.</strong> Used only for the meal or scale photo you take in the app. Meal photos stay in the app's private storage until you delete the meal or your data. A scale photo is deleted as soon as you confirm or cancel.</p>
+<p><strong>Health Connect.</strong> If you allow it, the app reads steps, total and active calories burned, exercise sessions, sleep, weight, body fat and height from Health Connect to show activity next to your diary and to keep the weight trend current. It reads only; it writes nothing to Health Connect. The readings stay in Health Connect: the app reads them when it shows them and does not copy them into its diary. Results worked out from them, such as the 14-day target check, are stored on the phone with the diary. You manage and delete the readings in Health Connect or in the app that recorded them. Use of information received from Health Connect follows the Health Connect Permissions policy, including the Limited Use requirements. You can withdraw access at any time in Health Connect.</p>
+<p><strong>The model on your phone.</strong> Photo estimates and the Assistant can run on a model file on the phone. Then photos and diary data are not sent anywhere. When you ask for it, the app downloads that file (about 2.6 GB) from huggingface.co. No data from the app is sent with the request. As with any download, the server sees your IP address; Hugging Face's own privacy policy applies to that.</p>
+<h2>Online photo estimates (optional)</h2>
+<p>If you choose "Online, with OpenAI" for photo estimates, this is sent for each estimate:</p>
+<ul>
+<li>the meal photo, made smaller, without its location or other photo details;</li>
+<li>a second photo of the same meal, if you add one.</li>
+</ul>
+<p>Not sent with a photo: your diary, weights, goals and Health Connect data. The app has no account, so it has no name or e-mail address to send.</p>
+<p>A photo that could not be sent because the phone was offline waits on the phone. It is sent when the phone is online again and the app is open, or when you pull down to try again. Choosing "On this phone" stops all sending at once, including a waiting photo.</p>
+<h2>Assistant online (optional)</h2>
+<p>If you choose "Online, with OpenAI" for the Assistant, this is sent with each question:</p>
+<ul>
+<li>your question;</li>
+<li>a summary of your diary made on the phone: calories and protein per day for four weeks, the last 7 days' meals with their calories, today's foods and amounts, your calorie goal and the 14-day target check's dates and result, the trend of the weights you entered in the app, your goal weight, and your note about your aim.</li>
+</ul>
+<p>Weights read from Health Connect are left out of that summary: only weights you typed or photographed in the app count for it.</p>
+<p>Never sent: your photos; your age, sex and height; anything read from Health Connect (steps, calories burned, workouts, sleep, weight and body fat); earlier questions and answers. The daily Assistant text is always made on the phone.</p>
+<h2>Who receives what you send</h2>
+<p><strong>OpenAI</strong> (OpenAI, L.L.C., United States, with its European company OpenAI Ireland Ltd), the company behind ChatGPT, makes the estimate or the answer. OpenAI keeps what is sent for up to 30 days to check for misuse, then deletes it, and does not use it to train its models. In that time, OpenAI's staff may look at content that its systems flag for misuse. OpenAI works for the developer here and may use the data only to provide this service.</p>
+<p><strong>The relay server.</strong> What you send goes first to a small server run by the developer, hosted by Supabase. Its program runs in the Supabase data centre nearest to you. Its counts are kept in the United States (Northern Virginia). The server adds the access key and passes the request on to OpenAI, over an encrypted connection in both directions. This server does not store photos, questions, diary summaries or answers.</p>
+<p>To keep use fair, the server counts online estimates and answers per installation and day. For that the app makes a random number on your phone and sends it with each request. The number is not linked to your name, your Google account or your device, and uninstalling the app discards it. The counts are deleted after a week.</p>
+<p>As with any internet service, the server's host records each request for a limited time: the time, your IP address, the country and town the IP address belongs to, your network provider and the app's version. It does not record the random number or anything you sent. The host deletes this record by itself after a limited time. The developer uses this record only to keep the service running and to stop misuse.</p>
+<p>Nothing is sold, used for advertising or given to anyone else.</p>
+<h2>How your data is protected</h2>
+<ul>
+<li>On the phone, the diary is in the app's private storage, which other apps cannot read and which Android encrypts.</li>
+<li>Everything the online options send travels over encrypted connections (HTTPS) only: from the phone to the relay server and from there to OpenAI.</li>
+<li>The key for OpenAI is kept on the relay server, not in the app.</li>
+</ul>
+<h2>Deleting your data</h2>
+<ul>
+<li><strong>On the phone:</strong> Settings → delete by age or delete everything. Uninstalling the app deletes everything it stored.</li>
+<li><strong>At OpenAI:</strong> deleted automatically after at most 30 days. The developer cannot delete single items earlier, because nothing that was sent can be traced back to you: there is no account and no name with it.</li>
+<li><strong>Turning the online options off:</strong> in Settings, choose "On this phone" under "Photo estimates are made" and under "The Assistant answers". From then on nothing is sent.</li>
+</ul>
+<h2>Your rights and how to reach us</h2>
+<p>You can write to the developer contact shown on the app's Google Play listing with any question about your data. Depending on where you live, you may have the right to see, correct or delete data about you, and to complain to your data protection authority. Because the app has no account, the developer usually holds nothing that can be linked to you.</p>
+<p><strong>Legal basis.</strong> Sending a photo or a diary summary happens only with your consent, which you give when you turn an online option on and can take back at any time by turning it off.</p>
+<p><strong>Not for children.</strong> The app is for adults.</p>
+<p><strong>Not medical advice.</strong> The app records and estimates; it is not a clinician and not a medical device.</p>
+<p><strong>Changes.</strong> Changes to this policy appear on this page with a new date. If what the app sends changes, this policy and the pages in the app change with it.</p>
+</main>
+<footer>Weight in Context</footer>
+</body></html>
