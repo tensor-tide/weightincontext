@@ -1,25 +1,215 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
 <title>Weight in Context</title>
-<meta name="description" content="Weight in Context: a food and weight diary that is kept on your phone.">
-<link rel="canonical" href="https://tensor-tide.github.io/weightincontext/">
-<style>:root{--bg:#F5F7ED;--surface:#FFFEFA;--ink:#183E2C;--soft:#526858;--accent:#286542;--rule:#CFDDBD}
-@media (prefers-color-scheme:dark){:root{--bg:#141A16;--surface:#1D2620;--ink:#EEF2E6;--soft:#A9B8AC;--accent:#9BD06A;--rule:#33423A}}
-*{box-sizing:border-box}html{background:var(--bg);color-scheme:light dark}
-body{margin:0 auto;padding:32px 20px 48px;max-width:680px;font:16px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-h1{font-size:28px;line-height:1.2;margin:8px 0 4px}h2{font-size:20px;margin:28px 0 6px;color:var(--accent)}
-.eyebrow{font-size:12px;letter-spacing:1.5px;font-weight:600;color:var(--accent);text-transform:uppercase}
-.soft{color:var(--soft)}a{color:var(--accent)}ul{padding-left:20px}li{margin:4px 0}
-header{margin-bottom:36px;font-weight:700}header a{color:var(--ink);text-decoration:none}
-footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
-.card{background:var(--surface);border:1px solid var(--rule);border-radius:20px;padding:20px;margin:24px 0}</style></head>
+<meta name="description" content="Weight in Context: a food and weight diary for Android that is kept on your phone.">
+<link rel="canonical" href="https://tensor-tide.github.io/weightincontext/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3C8 2 2 10 7 17C14 22 22 16 20 3ZM4 21L16 8' fill='none' stroke='%23286542' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>/* Layout: one column of wide bands; the hero holds the Today page, the band below it shows one day as four arcs. */
+:root{
+  --bg:#F5F7ED;--surface:#FFFEFA;--soft:#E3EFCE;--ink:#183E2C;--ink-2:#526858;--accent:#286542;--on-accent:#FFFEFA;
+  --rule:#B7C7AE;--track:#CBDBB9;--leaf:#DDE8D2;--band:#183E2C;--band-ink:#F5F7ED;--band-2:#C9DCC4;--shadow:0 24px 60px -24px rgba(24,62,44,.35);
+  --display:"Noto Serif",ui-serif,Georgia,"Times New Roman",serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --light:block;--dark:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151E23;--surface:#202E33;--soft:#2B3B32;--ink:#F1F7EC;--ink-2:#B2C4C7;--accent:#D5F789;--on-accent:#243619;
+  --rule:#51665F;--track:#465548;--leaf:#1B282B;--band:#202E33;--band-ink:#F1F7EC;--band-2:#B2C4C7;--shadow:0 24px 60px -24px rgba(0,0,0,.7);
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--light:none;--dark:block;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#151E23;--surface:#202E33;--soft:#2B3B32;--ink:#F1F7EC;--ink-2:#B2C4C7;--accent:#D5F789;--on-accent:#243619;
+  --rule:#51665F;--track:#465548;--leaf:#1B282B;--band:#202E33;--band-ink:#F1F7EC;--band-2:#B2C4C7;--shadow:0 24px 60px -24px rgba(0,0,0,.7);
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--light:none;--dark:block;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.sentence{font-family:var(--display);font-weight:700;text-wrap:balance;letter-spacing:-.005em}
+h1{font-size:clamp(2.25rem,5.4vw,3.7rem);line-height:1.1;margin:0}
+h1 span{display:block;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.2;margin:0}
+h3{font-size:1.2rem;line-height:1.3;margin:0}
+p{margin:0;max-width:62ch}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+img{display:block;width:100%;height:auto;max-width:100%}
+.on-light{display:var(--light)}.on-dark{display:var(--dark)}
+.quiet{color:var(--ink-2)}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px}
+.name{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.name svg{width:26px;height:26px;color:var(--accent)}
+
+.hero{position:relative;overflow:hidden}
+.hero .leaves{position:absolute;inset:0;width:100%;height:100%;color:var(--leaf);pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-block:36px 72px}
+.hero-text{display:grid;gap:24px;min-width:0}
+.lead{font-size:1.2rem;line-height:1.55;max-width:34em}
+.status{font-weight:600;color:var(--accent)}
+.phone{justify-self:center;width:min(330px,82%);border-radius:40px;padding:10px;background:var(--band);border:1px solid var(--rule);box-shadow:var(--shadow)}
+.phone div{border-radius:31px;overflow:hidden;background:var(--bg)}
+
+.day{background:var(--soft)}
+.day-in{display:grid;gap:36px;padding-block:64px}
+.intro{display:grid;gap:12px}
+.arcs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.arcs li{display:grid;gap:14px;align-content:start;min-width:0}
+.arcs .when{font-weight:600;font-size:.95rem}
+.arcs svg{width:100%;max-width:190px;height:auto}
+.arcs .track{stroke:var(--track)}.arcs .fill{stroke:var(--accent)}
+.arcs text{fill:var(--ink);font-family:var(--body);font-weight:700;font-variant-numeric:tabular-nums}
+.arcs text.unit{fill:var(--ink-2);font-family:var(--body);font-weight:400}
+.sentence{font-size:1.15rem;line-height:1.3}
+.says{display:grid;gap:4px}
+.says .quiet{font-size:.95rem}
+
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;padding-block:80px}
+.pair + .pair{padding-top:0}
+.pair-text{display:grid;gap:20px;min-width:0}
+.piece{justify-self:center;width:min(400px,100%);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+.piece img{border-radius:26px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px}
+.steps li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700;display:grid;place-items:center}
+.steps strong{display:block}
+
+.choice{display:grid;gap:32px;padding-block:8px 80px}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.way{background:var(--surface);border:1px solid var(--rule);border-radius:24px;padding:28px;display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:18px;align-content:start}
+.way dl{display:contents}
+.way dl div{display:grid;gap:2px;align-content:start}
+.way dt{font-size:.9rem;color:var(--ink-2)}
+.way dd{margin:0}
+
+.privacy{background:var(--band);color:var(--band-ink)}
+.privacy-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px 64px;padding-block:64px;align-items:start}
+.privacy p{color:var(--band-2)}
+.privacy .more{display:grid;gap:20px}
+.privacy a{color:var(--band-ink);font-weight:600}
+.privacy a:focus-visible{outline-color:var(--band-ink)}
+
+.know{display:grid;gap:28px;padding-block:72px}
+.know ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}
+.know li{display:grid;gap:4px;align-content:start}
+
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;padding-block:28px 40px;font-size:.95rem;color:var(--ink-2)}
+
+.policy{max-width:720px;padding-block:24px 72px}
+.policy h1{font-size:clamp(2rem,4.5vw,2.8rem);margin-bottom:28px}
+.policy h2{font-size:1.4rem;margin:40px 0 10px}
+.policy p{max-width:none;margin:0 0 14px}
+.policy ul{margin:0 0 14px;padding-left:22px}.policy li{margin:6px 0}
+
+@media (max-width:900px){.arcs{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}.pair{gap:40px}.hero-in{gap:36px}}
+@media (max-width:720px){
+  .hero-in,.pair,.privacy-in{grid-template-columns:minmax(0,1fr)}
+  .hero-in{padding-block:20px 56px;gap:44px}
+  .phone{width:min(300px,86%)}
+  .pair{padding-block:64px;gap:36px}.pair .piece{order:2}
+  .ways,.know ul{grid-template-columns:minmax(0,1fr)}
+  .way{grid-row:auto;grid-template-rows:none}
+  .privacy-in{gap:18px;padding-block:52px}}
+@media (max-width:560px){
+  .arcs{grid-template-columns:minmax(0,1fr);gap:28px}
+  .arcs li{grid-template-columns:112px minmax(0,1fr);gap:6px 18px}
+  .arcs svg{grid-row:1/3;width:112px;align-self:center}
+  .arcs .when{align-self:end}.says{align-self:start}}</style></head>
 <body>
-<header><a href="./">Weight in Context</a></header>
+<header class="wrap top"><a class="name" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C8 2 2 10 7 17C14 22 22 16 20 3ZM4 21L16 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Weight in Context</a><a href="privacy/">Privacy policy</a></header>
 <main>
-<div class="eyebrow">Android app</div><h1>Weight in Context</h1>
-<p class="soft">A food and weight diary that is kept on your phone. No account, no ads.</p>
-<div class="card"><p>Your diary is stored on your phone. Nothing you log leaves it unless you turn on one of two online options, and each shows what it sends before you do.</p><p><a href="privacy/">Read the privacy policy</a></p></div>
+<section class="hero">
+<svg class="leaves" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="currentColor">
+<path transform="translate(-30 330) scale(7) rotate(14 12 12)" d="M20 3C8 2 2 10 7 17C14 22 22 16 20 3Z"/>
+<path transform="translate(500 470) scale(5) rotate(-28 12 12)" d="M20 3C8 2 2 10 7 17C14 22 22 16 20 3Z"/>
+<path transform="translate(610 -20) scale(6) rotate(40 12 12)" d="M20 3C8 2 2 10 7 17C14 22 22 16 20 3Z"/>
+<path transform="translate(1060 60) scale(8) rotate(-12 12 12)" d="M20 3C8 2 2 10 7 17C14 22 22 16 20 3Z"/>
+<path transform="translate(1030 430) scale(6) rotate(62 12 12)" d="M20 3C8 2 2 10 7 17C14 22 22 16 20 3Z"/></g></svg>
+<div class="wrap hero-in">
+<div class="hero-text">
+<h1><span>One photo per meal.</span> <span>One sentence for the day.</span></h1>
+<p class="lead">Weight in Context is a food and weight diary for Android. Take a photo of what you eat, and the app tells you how many calories you have left today.</p>
+<p class="status">For Android 13 and later. Coming to Google Play.</p>
+</div>
+<div class="phone"><div>
+<img class="on-light" src="img/today-light.webp" width="720" height="1421" alt="The app's Today page. It says: You can still eat one more meal. About 540 kcal left of 2,300.">
+<img class="on-dark" src="img/today-dark.webp" width="720" height="1421" loading="lazy" alt="The app's Today page. It says: You can still eat one more meal. About 540 kcal left of 2,300.">
+</div></div>
+</div>
+</section>
+
+<section class="day"><div class="wrap day-in">
+<div class="intro">
+<h2>The day in one sentence</h2>
+<p>You set a daily limit. After each meal, the app says in one sentence where you stand. Here is an example day, with a limit of 2,300 kcal.</p>
+</div>
+<ul class="arcs">
+<li><svg viewBox="0 0 188 104" role="img" aria-label="0 of 2,300 kcal logged"><path class="track" d="M14 94A80 80 0 0 1 174 94" fill="none" stroke-width="14" stroke-linecap="round"/><text x="94" y="76" text-anchor="middle" font-size="30">0</text><text class="unit" x="94" y="96" text-anchor="middle" font-size="13">kcal logged</text></svg><p class="when">Before breakfast</p><div class="says"><p class="sentence">Nothing logged yet today.</p><p class="quiet">Your limit today is 2,300 kcal.</p></div></li>
+<li><svg viewBox="0 0 188 104" role="img" aria-label="428 of 2,300 kcal logged"><path class="track" d="M14 94A80 80 0 0 1 174 94" fill="none" stroke-width="14" stroke-linecap="round"/><path class="fill" d="M14 94A80 80 0 0 1 174 94" fill="none" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="18.61 200"/><text x="94" y="76" text-anchor="middle" font-size="30">428</text><text class="unit" x="94" y="96" text-anchor="middle" font-size="13">kcal logged</text></svg><p class="when">After breakfast</p><div class="says"><p class="sentence">You have room for two more meals.</p><p class="quiet">About 1,870 kcal left of 2,300.</p></div></li>
+<li><svg viewBox="0 0 188 104" role="img" aria-label="1,759 of 2,300 kcal logged"><path class="track" d="M14 94A80 80 0 0 1 174 94" fill="none" stroke-width="14" stroke-linecap="round"/><path class="fill" d="M14 94A80 80 0 0 1 174 94" fill="none" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="76.48 200"/><text x="94" y="76" text-anchor="middle" font-size="30">1,759</text><text class="unit" x="94" y="96" text-anchor="middle" font-size="13">kcal logged</text></svg><p class="when">In the afternoon</p><div class="says"><p class="sentence">You can still eat one more meal.</p><p class="quiet">About 540 kcal left of 2,300.</p></div></li>
+<li><svg viewBox="0 0 188 104" role="img" aria-label="2,190 of 2,300 kcal logged"><path class="track" d="M14 94A80 80 0 0 1 174 94" fill="none" stroke-width="14" stroke-linecap="round"/><path class="fill" d="M14 94A80 80 0 0 1 174 94" fill="none" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="95.22 200"/><text x="94" y="76" text-anchor="middle" font-size="30">2,190</text><text class="unit" x="94" y="96" text-anchor="middle" font-size="13">kcal logged</text></svg><p class="when">After dinner</p><div class="says"><p class="sentence">Room for a snack, not a full meal.</p><p class="quiet">About 110 kcal left of 2,300.</p></div></li>
+</ul>
+</div></section>
+
+<section class="wrap pair">
+<div class="pair-text">
+<h2>Adding a meal takes one photo</h2>
+<ol class="steps">
+<li><span><strong>Take a photo of your meal.</strong> It is saved at once.</span></li>
+<li><span><strong>The app adds the calories for you.</strong> It recognises the foods and estimates the amounts.</span></li>
+<li><span><strong>Correct anything that is wrong.</strong> You can change every food and amount.</span></li>
+</ol>
+<p class="quiet">No photo? You can describe the meal or choose a saved one. The app also suggests meals you often eat at this time of day.</p>
+</div>
+<div class="piece">
+<img class="on-light" src="img/meal-light.webp" width="760" height="913" loading="lazy" alt="A meal in the app: white rice, chicken breast and broccoli, 536 kcal, with protein, fibre and fat.">
+<img class="on-dark" src="img/meal-dark.webp" width="760" height="839" loading="lazy" alt="A meal in the app: white rice, chicken breast and broccoli, 536 kcal, with protein, fibre and fat.">
+</div>
+</section>
+
+<section class="wrap pair">
+<div class="piece">
+<img class="on-light" src="img/weight-light.webp" width="760" height="830" loading="lazy" alt="The app's weight chart: a 7-day average of 92.0 kg and the line of the last four weeks.">
+<img class="on-dark" src="img/weight-dark.webp" width="760" height="830" loading="lazy" alt="The app's weight chart: a 7-day average of 92.0 kg and the line of the last four weeks.">
+</div>
+<div class="pair-text">
+<h2>Food and weight side by side</h2>
+<p>See your meals and your weight over 7, 28 and 90 days. Every 14 days, the app compares what you logged with how your weight changed. It can then adjust your daily limit. It shows you the reason, and you can undo the change or switch these reviews off.</p>
+<p class="quiet">If you allow it, the app also shows steps, workouts, sleep and weight from Health Connect. The app only reads this data.</p>
+</div>
+</section>
+
+<section class="wrap choice">
+<div class="intro">
+<h2>Choose how your photos are estimated</h2>
+<p>Both ways are off until you choose one. If you choose neither, photos are saved in your diary without calories, and everything else still works.</p>
+</div>
+<div class="ways">
+<div class="way"><h3>On your phone</h3><dl>
+<div><dt>You need</dt><dd>A one-time download of 2.6 GB.</dd></div>
+<div><dt>Your photo</dt><dd>Stays on your phone.</dd></div>
+<div><dt>Without internet</dt><dd>Works.</dd></div></dl></div>
+<div class="way"><h3>Online, with OpenAI</h3><dl>
+<div><dt>You need</dt><dd>An internet connection. The number of online estimates a day is limited.</dd></div>
+<div><dt>Your photo</dt><dd>Is sent to OpenAI, the company behind ChatGPT. OpenAI keeps it for up to 30 days to check for misuse. It is not used to train AI models.</dd></div>
+<div><dt>Without internet</dt><dd>The photo waits on your phone until you are online again.</dd></div></dl></div>
+</div>
+</section>
+
+<section class="privacy"><div class="wrap privacy-in">
+<h2>Your diary is kept on your phone</h2>
+<div class="more">
+<p>There is no account, no advertising and no analytics. Nothing you log leaves your phone unless you turn on an online option. Before you turn one on, the app shows you what is sent.</p>
+<p><a href="privacy/">Read the privacy policy</a></p>
+</div>
+</div></section>
+
+<section class="wrap know">
+<h2>Good to know</h2>
+<ul>
+<li><h3>Photo estimates are rough</h3><p class="quiet">Treat the calories as a guide and correct a meal when you know better.</p></li>
+<li><h3>Not a medical device</h3><p class="quiet">The app gives no medical advice. Talk to a doctor or dietitian before changing your diet or if you have a health concern.</p></li>
+<li><h3>For adults</h3><p class="quiet">The app is not made for children.</p></li>
+<li><h3>No backup</h3><p class="quiet">If you uninstall the app, everything you logged is deleted. The app has no backup or export.</p></li>
+</ul>
+</section>
 </main>
-<footer>Weight in Context</footer>
+<footer><div class="wrap"><span>Weight in Context</span><span>Contact: the developer contact on the app’s Google Play page</span><a href="privacy/">Privacy policy</a></div></footer>
 </body></html>

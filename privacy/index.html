@@ -1,23 +1,122 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
 <title>Weight in Context · Privacy policy</title>
 <meta name="description" content="Privacy policy for the Weight in Context app: your diary stays on your phone; two online options are off until you turn them on.">
-<link rel="canonical" href="https://tensor-tide.github.io/weightincontext/privacy/">
-<style>:root{--bg:#F5F7ED;--surface:#FFFEFA;--ink:#183E2C;--soft:#526858;--accent:#286542;--rule:#CFDDBD}
-@media (prefers-color-scheme:dark){:root{--bg:#141A16;--surface:#1D2620;--ink:#EEF2E6;--soft:#A9B8AC;--accent:#9BD06A;--rule:#33423A}}
-*{box-sizing:border-box}html{background:var(--bg);color-scheme:light dark}
-body{margin:0 auto;padding:32px 20px 48px;max-width:680px;font:16px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-h1{font-size:28px;line-height:1.2;margin:8px 0 4px}h2{font-size:20px;margin:28px 0 6px;color:var(--accent)}
-.eyebrow{font-size:12px;letter-spacing:1.5px;font-weight:600;color:var(--accent);text-transform:uppercase}
-.soft{color:var(--soft)}a{color:var(--accent)}ul{padding-left:20px}li{margin:4px 0}
-header{margin-bottom:36px;font-weight:700}header a{color:var(--ink);text-decoration:none}
-footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
-.card{background:var(--surface);border:1px solid var(--rule);border-radius:20px;padding:20px;margin:24px 0}</style></head>
+<link rel="canonical" href="https://tensor-tide.github.io/weightincontext/privacy/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3C8 2 2 10 7 17C14 22 22 16 20 3ZM4 21L16 8' fill='none' stroke='%23286542' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>/* Layout: one column of wide bands; the hero holds the Today page, the band below it shows one day as four arcs. */
+:root{
+  --bg:#F5F7ED;--surface:#FFFEFA;--soft:#E3EFCE;--ink:#183E2C;--ink-2:#526858;--accent:#286542;--on-accent:#FFFEFA;
+  --rule:#B7C7AE;--track:#CBDBB9;--leaf:#DDE8D2;--band:#183E2C;--band-ink:#F5F7ED;--band-2:#C9DCC4;--shadow:0 24px 60px -24px rgba(24,62,44,.35);
+  --display:"Noto Serif",ui-serif,Georgia,"Times New Roman",serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --light:block;--dark:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#151E23;--surface:#202E33;--soft:#2B3B32;--ink:#F1F7EC;--ink-2:#B2C4C7;--accent:#D5F789;--on-accent:#243619;
+  --rule:#51665F;--track:#465548;--leaf:#1B282B;--band:#202E33;--band-ink:#F1F7EC;--band-2:#B2C4C7;--shadow:0 24px 60px -24px rgba(0,0,0,.7);
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--light:none;--dark:block;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#151E23;--surface:#202E33;--soft:#2B3B32;--ink:#F1F7EC;--ink-2:#B2C4C7;--accent:#D5F789;--on-accent:#243619;
+  --rule:#51665F;--track:#465548;--leaf:#1B282B;--band:#202E33;--band-ink:#F1F7EC;--band-2:#B2C4C7;--shadow:0 24px 60px -24px rgba(0,0,0,.7);
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--light:none;--dark:block;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.sentence{font-family:var(--display);font-weight:700;text-wrap:balance;letter-spacing:-.005em}
+h1{font-size:clamp(2.25rem,5.4vw,3.7rem);line-height:1.1;margin:0}
+h1 span{display:block;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.2;margin:0}
+h3{font-size:1.2rem;line-height:1.3;margin:0}
+p{margin:0;max-width:62ch}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+img{display:block;width:100%;height:auto;max-width:100%}
+.on-light{display:var(--light)}.on-dark{display:var(--dark)}
+.quiet{color:var(--ink-2)}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px}
+.name{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.name svg{width:26px;height:26px;color:var(--accent)}
+
+.hero{position:relative;overflow:hidden}
+.hero .leaves{position:absolute;inset:0;width:100%;height:100%;color:var(--leaf);pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-block:36px 72px}
+.hero-text{display:grid;gap:24px;min-width:0}
+.lead{font-size:1.2rem;line-height:1.55;max-width:34em}
+.status{font-weight:600;color:var(--accent)}
+.phone{justify-self:center;width:min(330px,82%);border-radius:40px;padding:10px;background:var(--band);border:1px solid var(--rule);box-shadow:var(--shadow)}
+.phone div{border-radius:31px;overflow:hidden;background:var(--bg)}
+
+.day{background:var(--soft)}
+.day-in{display:grid;gap:36px;padding-block:64px}
+.intro{display:grid;gap:12px}
+.arcs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.arcs li{display:grid;gap:14px;align-content:start;min-width:0}
+.arcs .when{font-weight:600;font-size:.95rem}
+.arcs svg{width:100%;max-width:190px;height:auto}
+.arcs .track{stroke:var(--track)}.arcs .fill{stroke:var(--accent)}
+.arcs text{fill:var(--ink);font-family:var(--body);font-weight:700;font-variant-numeric:tabular-nums}
+.arcs text.unit{fill:var(--ink-2);font-family:var(--body);font-weight:400}
+.sentence{font-size:1.15rem;line-height:1.3}
+.says{display:grid;gap:4px}
+.says .quiet{font-size:.95rem}
+
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;padding-block:80px}
+.pair + .pair{padding-top:0}
+.pair-text{display:grid;gap:20px;min-width:0}
+.piece{justify-self:center;width:min(400px,100%);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+.piece img{border-radius:26px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px}
+.steps li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700;display:grid;place-items:center}
+.steps strong{display:block}
+
+.choice{display:grid;gap:32px;padding-block:8px 80px}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.way{background:var(--surface);border:1px solid var(--rule);border-radius:24px;padding:28px;display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:18px;align-content:start}
+.way dl{display:contents}
+.way dl div{display:grid;gap:2px;align-content:start}
+.way dt{font-size:.9rem;color:var(--ink-2)}
+.way dd{margin:0}
+
+.privacy{background:var(--band);color:var(--band-ink)}
+.privacy-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px 64px;padding-block:64px;align-items:start}
+.privacy p{color:var(--band-2)}
+.privacy .more{display:grid;gap:20px}
+.privacy a{color:var(--band-ink);font-weight:600}
+.privacy a:focus-visible{outline-color:var(--band-ink)}
+
+.know{display:grid;gap:28px;padding-block:72px}
+.know ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}
+.know li{display:grid;gap:4px;align-content:start}
+
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;padding-block:28px 40px;font-size:.95rem;color:var(--ink-2)}
+
+.policy{max-width:720px;padding-block:24px 72px}
+.policy h1{font-size:clamp(2rem,4.5vw,2.8rem);margin-bottom:28px}
+.policy h2{font-size:1.4rem;margin:40px 0 10px}
+.policy p{max-width:none;margin:0 0 14px}
+.policy ul{margin:0 0 14px;padding-left:22px}.policy li{margin:6px 0}
+
+@media (max-width:900px){.arcs{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}.pair{gap:40px}.hero-in{gap:36px}}
+@media (max-width:720px){
+  .hero-in,.pair,.privacy-in{grid-template-columns:minmax(0,1fr)}
+  .hero-in{padding-block:20px 56px;gap:44px}
+  .phone{width:min(300px,86%)}
+  .pair{padding-block:64px;gap:36px}.pair .piece{order:2}
+  .ways,.know ul{grid-template-columns:minmax(0,1fr)}
+  .way{grid-row:auto;grid-template-rows:none}
+  .privacy-in{gap:18px;padding-block:52px}}
+@media (max-width:560px){
+  .arcs{grid-template-columns:minmax(0,1fr);gap:28px}
+  .arcs li{grid-template-columns:112px minmax(0,1fr);gap:6px 18px}
+  .arcs svg{grid-row:1/3;width:112px;align-self:center}
+  .arcs .when{align-self:end}.says{align-self:start}}</style></head>
 <body>
-<header><a href="../">Weight in Context</a></header>
+<header class="wrap top"><a class="name" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C8 2 2 10 7 17C14 22 22 16 20 3ZM4 21L16 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Weight in Context</a><a href="./">Privacy policy</a></header>
 <main>
-<div class="eyebrow">Weight in Context</div><h1>Privacy policy</h1>
+<article class="wrap policy">
+<h1>Privacy policy</h1>
 <p><strong>Who is responsible:</strong> the developer of Weight in Context. You reach the developer through the contact shown on the app's Google Play listing.</p>
 <p><strong>Last updated:</strong> 1 December 2026.</p>
 <p><strong>In short.</strong> Your diary is stored on your phone. The app has no account, no advertising, no analytics and no crash reporting. Nothing you log leaves the phone unless you turn on one of two online options: online photo estimates, or the Assistant online. Both are off until you turn them on, each shows what it sends before you do, and each can be turned off at any time.</p>
@@ -67,6 +166,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font-si
 <p><strong>Not for children.</strong> The app is for adults.</p>
 <p><strong>Not medical advice.</strong> The app records and estimates; it is not a clinician and not a medical device.</p>
 <p><strong>Changes.</strong> Changes to this policy appear on this page with a new date. If what the app sends changes, this policy and the pages in the app change with it.</p>
+</article>
 </main>
-<footer>Weight in Context</footer>
+<footer><div class="wrap"><span>Weight in Context</span><span>Contact: the developer contact on the app’s Google Play page</span><a href="./">Privacy policy</a></div></footer>
 </body></html>
