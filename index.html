@@ -10,8 +10,8 @@
   <meta name="description" content="Photograph a meal, see how much is left in your day, and put a weigh-in in context with your four-week weight trend.">
   <link rel="canonical" href="https://tensor-tide.github.io/weightincontext/">
   <link rel="icon" type="image/png" href="./img/app-icon.png">
-  <link rel="stylesheet" href="./style.css">
-  <script defer src="example.js"></script>
+  <link rel="stylesheet" href="./style.css?v=d4e4a48b3177">
+  <script defer src="example.js?v=3a9a952fca78"></script>
 </head>
 <body>
 <header class="pad head">
@@ -34,7 +34,7 @@
   <div class="example-grid">
     <img class="photo" src="img/example-lunch.jpg" alt="Sliced chicken breast, white rice and broccoli on a ceramic plate." width="800" height="533">
     <div class="estimate">
-      <div class="meal-total"><span>Photo estimate</span> <strong><span data-meal-total>536</span> <small>kcal</small></strong></div>
+      <div class="meal-total"><span>Photo estimate</span> <strong><span data-meal-total>536</span> <small data-energy-unit>kcal</small></strong></div>
       <details class="edit" hidden>
         <summary>Edit food amounts</summary>
         <div class="foods">
@@ -45,8 +45,8 @@
       </details>
       <div class="result" aria-live="polite" aria-atomic="true">
         <p class="label">Today, after lunch</p>
-        <p class="sentence">About <span data-remaining>540</span> kcal left in your daily target.</p>
-        <p class="previous"><span data-logged>1,759</span> kcal logged of 2,300</p>
+        <p class="sentence">About <span data-remaining>540</span> <span data-energy-unit>kcal</span> left in your daily target.</p>
+        <p class="previous"><span data-logged>1,759</span> <span data-energy-unit>kcal</span> logged of <span data-target>2,300</span></p>
       </div>
     </div>
   </div>
@@ -54,8 +54,9 @@
 <section class="pad section trend" aria-labelledby="trend-title">
   <h2 id="trend-title">Your weight over four weeks</h2>
   <p>One weigh-in only tells you about one morning. Look back over four weeks to see the trend alongside your meals and, if you choose, your steps, workouts, and sleep.</p>
-  <figure class="chart" aria-label="Example weight chart from the app">
+  <figure class="chart" data-average-kg="92.0" aria-label="Example weight chart from the app">
     <picture><source media="(prefers-color-scheme: dark)" srcset="img/weight-dark.webp"><img loading="lazy" src="img/weight-light.webp" width="760" height="830" alt="Example from the app, 4 November to 1 December. Weight fluctuates, then trends down. The latest 7-day average is 92.0 kg."></picture>
+    <canvas width="760" height="830" hidden role="img" aria-label="Example weight trend"></canvas>
   </figure>
   <p class="sub">Every 14 days, the app reviews your food log and weight trend. If it adjusts your daily target, you can see why, undo the change, or turn reviews off.</p>
 </section>
@@ -65,7 +66,7 @@
   <div class="choices">
     <details><summary>Estimate on your phone</summary><p>Download the model once (2.6 GB). After that, it works offline and your photos stay on your phone.</p></details>
     <details><summary>Estimate online with OpenAI</summary><p>If you turn this on, a smaller copy of your meal photo goes to OpenAI. Daily estimates are limited. Offline photos wait on your phone until the app can send them.</p><p>OpenAI keeps submitted photos for up to 30 days to check for misuse. It does not use them to train models.</p></details>
-    <details><summary>Keep photos without estimates</summary><p>Both estimation options start off. Leave them off to keep a photo diary without automatic calorie estimates.</p></details>
+    <details><summary>Keep photos without estimates</summary><p>Both estimation options start off. Leave them off to keep a photo diary without automatic energy estimates.</p></details>
   </div>
   <a class="policy-link" href="privacy/">Read the privacy policy <span aria-hidden="true">&nbsp;→</span></a>
 </section>
